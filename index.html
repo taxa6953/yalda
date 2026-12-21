@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>شب یلدا</title>
+<meta name="claude:search" content="صفحه تعاملی شب یلدا با طرح کلاسیک ایرانی: فال حافظ با غزل‌های خود حافظ، سفره یلدا، برف طلایی و پیام تبریک. Yalda night Hafez fortune page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@300;400;600&display=swap">
+<style>
+/* layout: illuminated frontispiece -> fal in a mihrab arch -> sofreh row -> greeting */
+:root{color-scheme:dark;--lapis:#0b1a3a;--deep:#071027;--gold:#d9b26a;--gold-l:#f3dca6;--anar:#9e1b3c;--paper:#f6ecd6;--ink:#2b1a14;
+--nas:'Noto Nastaliq Urdu','IranNastaliq',serif;--body:Vazirmatn,Tahoma,sans-serif}
+body{background:radial-gradient(ellipse at 50% 0,#1b3468,var(--lapis) 40%,var(--deep));background-color:var(--deep);color:var(--paper);font:300 16px/2 var(--body);direction:rtl;text-align:center;overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{max-width:760px;margin:auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+svg{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;display:grid;place-items:center;min-height:340px}
+.rose{width:min(100%,360px);grid-area:1/1;opacity:.45;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero div{grid-area:1/1;text-shadow:0 0 24px var(--deep),0 0 12px var(--deep)}
+h1{font:700 clamp(52px,15vw,104px)/2.1 var(--nas);margin:0;color:var(--gold-l)}
+h2{font:400 34px/2.4 var(--nas);color:var(--gold-l);margin:48px 0 0;display:flex;align-items:center;gap:16px}
+h2::before,h2::after{content:"";flex:1;height:3px;border-block:1px solid var(--gold);opacity:.5}
+p{margin:4px 0}
+.arch{position:relative;margin:20px auto;max-width:560px;background:var(--paper);color:var(--ink);border-radius:50% 50% 18px 18px/150px 150px 18px 18px;padding:10px;box-shadow:0 30px 60px #0008,0 0 0 1px var(--gold),0 0 0 7px var(--lapis),0 0 0 8px var(--gold)}
+.inner{border:2px solid var(--anar);outline:1px solid var(--gold);outline-offset:4px;border-radius:inherit;padding:88px 14px 30px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.verse{font:400 clamp(18px,4.8vw,26px)/2.7 var(--nas);margin:0}
+.orn{color:var(--anar);font-size:20px}
+#tabir{font-size:15px;line-height:2;border-top:1px solid #9e1b3c55;padding-top:10px;margin-top:8px}
+.show>*{animation:ink 1s both}.show>*:nth-child(2){animation-delay:.15s}.show>*:nth-child(3){animation-delay:.55s}.show>*:nth-child(4){animation-delay:.9s}
+@keyframes ink{from{opacity:0;filter:blur(8px);transform:translateY(10px)}}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--gold-l);outline-offset:4px}
+.btn{background:linear-gradient(#b3264a,#7c102c);border:1px solid var(--gold);box-shadow:inset 0 0 0 3px #7c102c,inset 0 0 0 4px var(--gold);border-radius:99px;padding:10px 34px;font-weight:600;color:var(--gold-l)}
+.btn:hover{filter:brightness(1.15)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.ghost{background:#ffffff0a;border:1px solid #d9b26a88;border-radius:99px;padding:8px 22px;color:var(--gold-l)}
+.sofreh{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+@media(max-width:560px){.sofreh{grid-template-columns:1fr 1fr}}
+.item{background:#ffffff08;border:1px solid #d9b26a55;border-radius:999px 999px 16px 16px;padding:24px 8px 14px;transition:.3s}
+.item:hover{background:#d9b26a1c;transform:translateY(-6px)}
+.item svg{width:84px;max-width:100%;stroke-width:2}
+.item strong{display:block;font:400 22px/2.2 var(--nas);color:var(--gold-l)}
+.item span{display:block;font-size:13px}
+.flame{fill:var(--gold);transform-box:fill-box;transform-origin:bottom;animation:fl .4s alternate infinite}
+@keyframes fl{to{transform:scale(.85,1.1)}}
+.off .flame{display:none}
+input{font:inherit;box-sizing:border-box;width:min(100%,340px);background:none;border:0;border-bottom:1px solid var(--gold);color:var(--paper);text-align:center;padding:8px}
+#msg{white-space:pre-line;user-select:all;border-block:1px solid #d9b26a66;padding:18px 4px;margin:18px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<header class="hero"><svg class="rose" viewBox="0 0 200 200" aria-hidden="true"><g ><rect x="38" y="38" width="124" height="124"/><rect x="38" y="38" width="124" height="124" transform="rotate(45 100 100)"/></g><g transform="rotate(22.5 100 100)"><rect x="54" y="54" width="92" height="92"/><rect x="54" y="54" width="92" height="92" transform="rotate(45 100 100)"/></g><g ><rect x="70" y="70" width="60" height="60"/><rect x="70" y="70" width="60" height="60" transform="rotate(45 100 100)"/></g><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="96" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="16"/></svg><div><h1>شب یلدا</h1><p>درازترین شب سال به مهر و شعر</p></div></header>
+<h2>فال حافظ</h2>
+<p>نیت کنید، فاتحه‌ای بخوانید و دیوان را بگشایید</p>
+<div class="arch"><div class="inner" id="fal" aria-live="polite">
+<div class="orn">۞</div>
+<p class="verse">ای حافظ شیرازی<br>تو محرم هر رازی</p>
+<p>تو را به شاخ نباتت قسم</p>
+</div></div>
+<div class="row"><button class="btn" id="take">گشودن دیوان</button></div>
+<h2>سفره‌ی یلدا</h2>
+<div class="sofreh"><button class="item" id="anar"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="58" r="30"/><path d="M39 31l-3-17 9 9 5-13 5 13 9-9-3 17"/><path d="M34 52q2-10 11-14"/></svg><strong>انار</strong><span id="t-anar">بچینید</span></button><button class="item" id="hen"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 36q42 82 84 0z"/><path d="M17 36q33 62 66 0"/><path d="M37 48v5M50 58v5M63 48v5"/></svg><strong>هندوانه</strong><span id="t-hen">قاچ کنید</span></button><button class="item" id="shame"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 44h24v40H38zM28 86h44M50 44v-6"/><path class="flame" d="M50 38q-13-10 0-28 13 18 0 28z"/></svg><strong>شمع</strong><span id="t-shame">خاموش کنید</span></button><button class="item" id="ketab"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 28Q30 14 8 22v56q22-8 42 6 20-14 42-6V22Q70 14 50 28zM50 28v56"/><path d="M18 36q12-3 22 3M18 48q12-3 22 3M60 39q10-6 22-3M60 51q10-6 22-3"/></svg><strong>دیوان</strong><span id="t-ketab">فال بگیرید</span></button></div>
+<div class="row"><button class="ghost" id="music" aria-pressed="false">پخش نوای شب</button><label class="ghost" style="cursor:pointer">انتخاب آهنگ من<input id="file" type="file" accept="audio/*" style="position:absolute;opacity:0;width:1px;height:1px"></label></div><p id="fname" aria-live="polite"></p>
+<h2>شادباش</h2>
+<input id="name" aria-label="نام" placeholder="نام عزیزتان" maxlength="40">
+<div id="msg"></div>
+<button class="btn" id="copy">رونوشت پیام</button>
+</main>
+<script>
+const F=[["l", "الا یا ایها الساقی ادر کأسا و ناولها", "که عشق آسان نمود اول ولی افتاد مشکل‌ها"], ["r", "صلاح کار کجا و من خراب کجا", "ببین تفاوت ره کز کجاست تا به کجا"], ["l", "اگر آن ترک شیرازی به دست آرد دل ما را", "به خال هندویش بخشم سمرقند و بخارا را"], ["l", "صبا به لطف بگو آن غزال رعنا را", "که سر به کوه و بیابان تو داده‌ای ما را"], ["l", "دل می‌رود ز دستم صاحب‌دلان خدا را", "دردا که راز پنهان خواهد شد آشکارا"], ["h", "ساقی به نور باده برافروز جام ما", "مطرب بگو که کار جهان شد به کام ما"], ["n", "دوش از مسجد سوی میخانه آمد پیر ما", "چیست یاران طریقت بعد از این تدبیر ما"], ["h", "ساقیا برخیز و درده جام را", "خاک بر سر کن غم ایام را"], ["l", "رونق عهد شباب است دگر بستان را", "می‌رسد مژده گل بلبل خوش‌الحان را"], ["r", "صوفی بیا که آینه صافیست جام را", "تا بنگری صفای می لعل‌فام را"], ["e", "ساقی ار باده از این دست به جام اندازد", "عارفان را همه در شرب مدام اندازد"], ["n", "آن شب قدری که گویند اهل خلوت امشب است", "یا رب این تأثیر دولت در کدامین کوکب است"], ["h", "روضه خلد برین خلوت درویشان است", "مایه محتشمی خدمت درویشان است"], ["h", "صحن بستان ذوق‌بخش و صحبت یاران خوش است", "وقت گل خوش باد کز وی وقت میخواران خوش است"], ["h", "کنون که می‌دمد از بوستان نسیم بهشت", "من و شراب فرح‌بخش و یار حورسرشت"], ["r", "عیب رندان مکن ای زاهد پاکیزه‌سرشت", "که گناه دگران بر تو نخواهند نوشت"], ["s", "بلبلی خون دلی خورد و گلی حاصل کرد", "باد غیرت به صدش خار پریشان دل کرد"], ["h", "گل در بر و می در کف و معشوق به کام است", "سلطان جهانم به چنین روز غلام است"], ["e", "المنة لله که در میکده باز است", "زان رو که مرا بر در او روی نیاز است"], ["h", "اگر چه باده فرح‌بخش و باد گل‌بیز است", "به بانگ چنگ مخور می که محتسب تیز است"], ["h", "حال دل با تو گفتنم هوس است", "خبر دل شنفتنم هوس است"], ["h", "صبحدم مرغ چمن با گل نوخاسته گفت", "ناز کم کن که در این باغ بسی چون تو شکفت"], ["l", "آن سیه‌چرده که شیرینی عالم با اوست", "چشم میگون لب خندان دل خرم با اوست"], ["l", "دل سراپرده محبت اوست", "دیده آیینه‌دار طلعت اوست"], ["l", "آن پیک نامور که رسید از دیار دوست", "آورد حرز جان ز خط مشکبار دوست"], ["l", "مرحبا ای پیک مشتاقان بده پیغام دوست", "تا کنم جان از سر رغبت فدای نام دوست"], ["s", "صبا اگر گذری افتدت به کشور دوست", "بیار نفحه‌ای از گیسوی معنبر دوست"], ["r", "کنون که بر کف گل جام باده صاف است", "به صد هزار زبان بلبلش در اوصاف است"], ["h", "در این زمانه رفیقی که خالی از خلل است", "صراحی می ناب و سفینه غزل است"], ["h", "خوشتر ز عیش و صحبت و باغ و بهار چیست", "ساقی کجاست گو سبب انتظار چیست"], ["l", "یا رب این شمع دل‌افروز ز کاشانه کیست", "جان ما سوخت بپرسید که جانانه کیست"], ["l", "زلف‌آشفته و خوی‌کرده و خندان‌لب و مست", "پیرهن‌چاک و غزل‌خوان و صراحی در دست"], ["r", "برو به کار خود ای واعظ این چه فریاد است", "مرا فتاد دل از ره تو را چه افتاده است"], ["s", "بیا که قصر امل سخت سست‌بنیاد است", "بیار باده که بنیاد عمر بر باد است"], ["e", "سینه مالامال درد است ای دریغا مرهمی", "دل ز تنهایی به جان آمد خدا را همدمی"], ["e", "یوسف گمگشته بازآید به کنعان غم مخور", "کلبه احزان شود روزی گلستان غم مخور"], ["e", "دوش وقت سحر از غصه نجاتم دادند", "واندر آن ظلمت شب آب حیاتم دادند"], ["e", "مژده ای دل که مسیحا نفسی می‌آید", "که ز انفاس خوشش بوی کسی می‌آید"], ["e", "رسید مژده که ایام غم نخواهد ماند", "چنان نماند چنین نیز هم نخواهد ماند"], ["e", "مژده وصل تو کو کز سر جان برخیزم", "طایر قدسم و از دام جهان برخیزم"], ["e", "نفس باد صبا مشک‌فشان خواهد شد", "عالم پیر دگرباره جوان خواهد شد"], ["e", "بر سر آنم که گر ز دست برآید", "دست به کاری زنم که غصه سر آید"], ["e", "ای پادشه خوبان داد از غم تنهایی", "دل بی تو به جان آمد وقت است که بازآیی"], ["e", "دیدار شد میسر و بوس و کنار هم", "از بخت شکر دارم و از روزگار هم"], ["e", "سحرم دولت بیدار به بالین آمد", "گفت برخیز که آن خسرو شیرین آمد"], ["e", "ستاره‌ای بدرخشید و ماه مجلس شد", "دل رمیده ما را رفیق و مونس شد"], ["e", "روز هجران و شب فرقت یار آخر شد", "زدم این فال و گذشت اختر و کار آخر شد"], ["e", "صبا به تهنیت پیر می‌فروش آمد", "که موسم طرب و عیش و ناز و نوش آمد"], ["e", "سحر ز هاتف غیبم رسید مژده به گوش", "که دور شاه شجاع است می دلیر بنوش"], ["e", "هاتفی از گوشه میخانه دوش", "گفت ببخشند گنه می بنوش"], ["s", "در ازل پرتو حسنت ز تجلی دم زد", "عشق پیدا شد و آتش به همه عالم زد"], ["s", "دوش دیدم که ملایک در میخانه زدند", "گل آدم بسرشتند و به پیمانه زدند"], ["s", "سال‌ها دل طلب جام جم از ما می‌کرد", "وآنچه خود داشت ز بیگانه تمنا می‌کرد"], ["s", "دست از طلب ندارم تا کام من برآید", "یا تن رسد به جانان یا جان ز تن برآید"], ["s", "در نمازم خم ابروی تو با یاد آمد", "حالتی رفت که محراب به فریاد آمد"], ["s", "دیر است که دلدار پیامی نفرستاد", "ننوشت سلامی و کلامی نفرستاد"], ["s", "آن که رخسار تو را رنگ گل و نسرین داد", "صبر و آرام تواند به من مسکین داد"], ["s", "زلف بر باد مده تا ندهی بر بادم", "ناز بنیاد مکن تا نکنی بنیادم"], ["s", "فاش می‌گویم و از گفته خود دلشادم", "بنده عشقم و از هر دو جهان آزادم"], ["s", "مزرع سبز فلک دیدم و داس مه نو", "یادم از کشته خویش آمد و هنگام درو"], ["s", "درد عشقی کشیده‌ام که مپرس", "زهر هجری چشیده‌ام که مپرس"], ["s", "حجاب چهره جان می‌شود غبار تنم", "خوشا دمی که از آن چهره پرده برفکنم"], ["l", "مرا مهر سیه چشمان ز سر بیرون نخواهد شد", "قضای آسمان است این و دیگرگون نخواهد شد"], ["l", "ای نسیم سحر آرامگه یار کجاست", "منزل آن مه عاشق‌کش عیار کجاست"], ["l", "خیال روی تو در هر طریق همره ماست", "نسیم موی تو پیوند جان آگه ماست"], ["l", "مدامم مست می‌دارد نسیم جعد گیسویت", "خرابم می‌کند هر دم فریب چشم جادویت"], ["l", "تنت به ناز طبیبان نیازمند مباد", "وجود نازکت آزرده گزند مباد"], ["l", "حسب حالی ننوشتی و شد ایامی چند", "محرمی کو که فرستم به تو پیغامی چند"], ["l", "یاری اندر کس نمی‌بینیم یاران را چه شد", "دوستی کی آخر آمد دوستداران را چه شد"], ["l", "سمن‌بویان غبار غم چو بنشینند بنشانند", "پری‌رویان قرار از دل چو بستیزند بستانند"], ["l", "دلم جز مهر مه‌رویان طریقی بر نمی‌گیرد", "ز هر در می‌دهم پندش ولیکن در نمی‌گیرد"], ["l", "به مژگان سیه کردی هزاران رخنه در دینم", "بیا کز چشم بیمارت هزاران درد برچینم"], ["h", "بیا تا گل برافشانیم و می در ساغر اندازیم", "فلک را سقف بشکافیم و طرحی نو دراندازیم"], ["h", "شراب تلخ می‌خواهم که مردافکن بود زورش", "که تا یک دم بیاسایم ز دنیا و شر و شورش"], ["h", "عشق‌بازی و جوانی و شراب لعل‌فام", "مجلس انس و حریف همدم و شرب مدام"], ["h", "خرم آن روز کز این منزل ویران بروم", "راحت جان طلبم وز پی جانان بروم"], ["h", "ما ز یاران چشم یاری داشتیم", "خود غلط بود آنچه می‌پنداشتیم"], ["h", "ما بی غمان مست دل از دست داده‌ایم", "همراز عشق و همنفس جام باده‌ایم"], ["h", "حالیا مصلحت وقت در آن می‌بینم", "که کشم رخت به میخانه و خوش بنشینم"], ["r", "واعظان کاین جلوه در محراب و منبر می‌کنند", "چون به خلوت می‌روند آن کار دیگر می‌کنند"], ["r", "دانی که چنگ و عود چه تقریر می‌کنند", "پنهان خورید باده که تعزیر می‌کنند"], ["r", "بود آیا که در میکده‌ها بگشایند", "گره از کار فروبسته ما بگشایند"], ["r", "نقدها را بود آیا که عیاری گیرند", "تا همه صومعه‌داران پی کاری گیرند"], ["r", "نه هر که چهره برافروخت دلبری داند", "نه هر که آینه سازد سکندری داند"], ["r", "در خرابات مغان نور خدا می‌بینم", "این عجب بین که چه نوری ز کجا می‌بینم"], ["r", "من ترک عشق شاهد و ساغر نمی‌کنم", "صد بار توبه کردم و دیگر نمی‌کنم"], ["r", "من نه آن رندم که ترک شاهد و ساغر کنم", "محتسب داند که من این کارها کمتر کنم"], ["n", "درخت دوستی بنشان که کام دل به بار آرد", "نهال دشمنی برکن که رنج بی‌شمار آرد"], ["n", "دلی که غیب‌نمای است و جام جم دارد", "ز خاتمی که دمی گم شود چه غم دارد"], ["n", "هر آن که جانب اهل خدا نگه دارد", "خداش در همه حال از بلا نگه دارد"], ["n", "گر من از باغ تو یک میوه بچینم چه شود", "پیش پایی به چراغ تو ببینم چه شود"], ["n", "معاشران گره از زلف یار باز کنید", "شبی خوش است بدین قصه‌اش دراز کنید"], ["n", "به حسن و خلق و وفا کس به یار ما نرسد", "تو را در این سخن انکار کار ما نرسد"], ["n", "همای اوج سعادت به دام ما افتد", "اگر تو را گذری بر مقام ما افتد"]],$=i=>document.getElementById(i),fa=n=>n.toLocaleString('fa-IR'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T={e:'خبر خوش و گشایش در راه است. امیدتان را نگه دارید.',s:'راه رسیدن به مقصود صبر و پشتکار می‌خواهد. آنچه می‌جویید ارزش این شکیبایی را دارد.',l:'دلتان درگیر کسی یا آرزویی است. با مهر و صداقت پیش بروید.',h:'وقت را غنیمت بدانید و غم فردا را امشب کنار بگذارید.',r:'به ظاهر کارها اعتماد نکنید. با خودتان و دیگران یک‌رنگ باشید.',n:'دوستی و همدلی کلید کار شماست. قدر اطرافیانتان را بدانید.'};
+let bag=[];
+$('take').onclick=()=>{if(!bag.length)bag=F.map((_,i)=>i);const i=bag.splice(Math.random()*bag.length|0,1)[0],[k,a,b]=F[i],f=$('fal');
+f.classList.remove('show');f.innerHTML='<div class="orn">۞</div><p class="verse">'+a+'</p><p class="verse">'+b+'</p><p id="tabir"><b>تعبیر:</b> '+T[k]+'</p>';void f.offsetWidth;f.classList.add('show');
+$('take').textContent='فالی دیگر';const r=f.getBoundingClientRect();spark(innerWidth/2,Math.max(60,r.top+60));chord()};
+const cv=$('fx'),x=cv.getContext('2d');let W,H,sp=[];
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0)}size();addEventListener('resize',size);
+const dust=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.5,v:Math.random()*.4+.15,p:Math.random()*6}));
+function spark(a,b,c='#d9b26a',n=50){if(calm)return;for(let i=0;i<n;i++){const t=Math.random()*6.28,s=Math.random()*5+1;sp.push({x:a,y:b,dx:Math.cos(t)*s,dy:Math.sin(t)*s-2,l:80,c,r:Math.random()*3+1.5})}}
+function dot(o){x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill()}
+function draw(){x.clearRect(0,0,W,H);x.fillStyle='#f3dca6';
+for(const d of dust){if(!calm){d.y+=d.v;d.p+=.012;d.x+=Math.sin(d.p)*.25;if(d.y>H){d.y=-3;d.x=Math.random()*W}}x.globalAlpha=.35+.35*Math.sin(d.p*3);dot(d)}
+sp=sp.filter(s=>s.l-->0);for(const s of sp){s.x+=s.dx;s.y+=s.dy;s.dx*=.97;s.dy+=.12;x.globalAlpha=Math.min(1,s.l/40);x.fillStyle=s.c;dot(s)}
+x.globalAlpha=1;requestAnimationFrame(draw)}draw();
+let ac,timer;
+function note(f,d=0,v=.1){if(!timer)return;const t=ac.currentTime+d,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+2)}
+function chord(){[293.7,370,440,587.3].forEach((f,i)=>note(f,i*.12))}
+// original 6/8 tune with a tombak-like beat
+const N={D:293.7,E:329.6,F:370,G:392,A:440,B:493.9,C:523.3,d:587.3,e:659.3};
+const tune='D.FAAGFGABA.A.dddCBABAGF.F.GABAGFEFGFED.D.AddedCBdCBA.A.BCBAGFGAGFEDFED..';
+function drum(f,v){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f/2,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)}
+let song,src;
+function audio(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}
+function stop(){clearInterval(timer);timer=0;if(src){src.stop();src=null}const m=$('music');m.textContent=song?'پخش آهنگ من':'پخش نوای شب';m.setAttribute('aria-pressed',false)}
+function play(){audio();if(song){src=ac.createBufferSource();src.buffer=song;src.loop=true;src.connect(ac.destination);src.start();timer=-1}else{let i=0;timer=setInterval(()=>{const c=tune[i%tune.length],b=i%6;if(N[c]){note(N[c],0,.11);note(N[c]*2,0,.02)}if(b===0)drum(130,.3);else if(b===3)drum(190,.18);else if(b===2||b===5)drum(420,.05);i++},210)}const m=$('music');m.textContent='توقف';m.setAttribute('aria-pressed',true)}
+$('music').onclick=()=>timer?stop():play();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;audio();try{const buf=await ac.decodeAudioData(await f.arrayBuffer());stop();song=buf;play();$('fname').textContent=f.name}catch(err){$('fname').textContent='این فایل پخش نشد. یک فایل MP3 انتخاب کنید.'}};
+function tap(id,fn){$(id).onclick=()=>{const r=$(id).getBoundingClientRect();fn(r.left+r.width/2,r.top+50);note(440)}}
+let na=0,nh=0;
+tap('anar',(a,b)=>{spark(a,b,'#e0345c');na++;$('t-anar').textContent=fa(na*50)+' دانه'});
+tap('hen',(a,b)=>{nh++;spark(a,b,'#e8546a',24);$('t-hen').textContent=fa(nh)+' قاچ نوش جان'});
+tap('shame',(a,b)=>{const off=$('shame').classList.toggle('off');$('t-shame').textContent=off?'روشن کنید':'خاموش کنید';if(!off)spark(a,b)});
+tap('ketab',()=>{$('take').click();$('fal').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
+function msg(){const n=$('name').value.trim();$('msg').textContent=(n||'عزیز دلم')+'\nیلدایت فرخنده باد.\nدلت به سرخی انار گرم، خانه‌ات به نور شمع روشن، و عمرت به بلندای امشب.'}
+$('name').oninput=msg;msg();
+$('copy').onclick=()=>{const sel=()=>{getSelection().selectAllChildren($('msg'));$('copy').textContent='متن انتخاب شد'};
+try{navigator.clipboard.writeText($('msg').textContent).then(()=>$('copy').textContent='رونوشت شد',sel)}catch(e){sel()}};
+</script>
+</body>
+</html>
