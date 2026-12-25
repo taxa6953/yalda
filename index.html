@@ -5,25 +5,361 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merry Christmas</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #000; }
-  video { width: 100%; height: 100%; height: 100dvh; object-fit: contain; display: block; cursor: pointer; }
-  button { position: fixed; top: 16px; right: 16px; padding: 10px 16px; border: 1px solid #666;
-           border-radius: 20px; background: rgba(0,0,0,.6); color: #fff; font-size: 15px; cursor: pointer; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
 </style>
 </head>
 <body>
-<video id="v" src="christmas_tree_preview.mp4" autoplay muted loop playsinline></video>
-<button id="b">🔊 Tap for sound</button>
-<script>
-  const v = document.getElementById('v'), b = document.getElementById('b');
-  function toggle() {
-    v.muted = !v.muted;
-    if (!v.muted) v.currentTime = 0;
-    v.play();
-    b.textContent = v.muted ? '🔊 Tap for sound' : '🔇 Mute';
+<canvas id="screen"></canvas>
+<script id="app">
+// Text-particle Christmas tree. Tap the screen to replay.
+const HANDLE = "your.name";              // name shown above the code
+const TITLE = "MERRY  CHRISTMAS";
+const SUBTITLE = HANDLE + " · 2026";
+
+const W = 716, H = 1274, TOP = 800, CX = 358, TAU = Math.PI * 2;
+const FONT = 'bold SIZEpx Menlo, Consolas, "DejaVu Sans Mono", monospace';
+const font = s => FONT.replace("SIZE", s);
+const canvas = document.getElementById("screen");
+const ctx = canvas.getContext("2d", { alpha: false });
+const glow = document.createElement("canvas");
+const gctx = glow.getContext("2d");
+let K = 1;                               // real pixels per design unit
+
+// ---------- random helpers (seeded, so every visit looks the same) ----------
+let seed = 2026;
+function rand() {
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const uni = (a, b) => a + rand() * (b - a);
+const pick = list => list[Math.floor(rand() * list.length)];
+const gauss = () => Math.sqrt(-2 * Math.log(rand() + 1e-9)) * Math.cos(TAU * rand());
+const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+
+// ---------- scene ----------
+const parts = [];
+const CHARS = [..."01*+xoil<>{}=#"];
+
+function add(x, y, z, colors, words, sizes, born, kind, jitter = 28) {
+  const j = Math.round(uni(-jitter, jitter));
+  const col = pick(colors).map(c => Math.floor(Math.max(0, Math.min(255, c + j)) / 32) * 32);
+  parts.push({ x, y, z, col, txt: pick(words), size: pick(sizes), born, kind,
+               phase: rand() * TAU, sx: gauss(), sy: gauss() });
+}
+
+// foliage: tiers of drooping branches
+for (let i = 0; i < 10; i++) {
+  const base = 225 + i * 45, radius = 48 + i * 15, n = 330 + i * 150, branches = 9 + i;
+  const green = [[22,92,52], [34,125,66], [52,150,82], [18,70,46]];
+  if (i > 7) green.push([40,115,125]);
+  for (let k = 0; k < n; k++) {
+    const a = (Math.floor(rand() * branches) + gauss() * 0.17) * TAU / branches + i * 0.7;
+    const q = Math.pow(rand(), 0.45), r = radius * q * uni(0.88, 1.08);
+    const y = base - (1 - q) * (50 + i) + gauss() * 3;
+    add(r * Math.cos(a), y, r * Math.sin(a), green, CHARS, [6,7,8], 2 + i * 0.33 + rand() * 0.35, 0);
   }
-  b.onclick = toggle;
-  v.onclick = toggle;
+  for (let k = 0; k < 24 + i * 5; k++) {       // frosted tips
+    const a = rand() * TAU, r = radius * uni(0.9, 1.05);
+    add(r * Math.cos(a), base + gauss() * 4, r * Math.sin(a),
+        [[150,205,160], [185,190,110]], CHARS, [6,7], 2.2 + i * 0.33, 0);
+  }
+}
+
+// snow on the ground
+for (let k = 0; k < 3600; k++) {
+  const a = rand() * TAU, r = Math.sqrt(rand()) * 262;
+  add(r * Math.cos(a), 678 + gauss() * 4, r * Math.sin(a),
+      [[215,225,250], [155,170,225], [255,255,255], [165,140,185]],
+      CHARS, [5,6,7], 4.8 + r / 262 * 1.1, 1);
+}
+
+// two spiral ribbons
+[[0, [[205,30,45], [165,18,35]], 8.5],
+ [Math.PI, [[232,190,45], [250,215,80]], 8.9]].forEach(([phase, color, t0]) => {
+  for (let k = 0; k < 1500; k++) {
+    const u = rand(), a = phase + u * 4.6 * TAU, r = 30 + u * 178 + gauss() * 1.5;
+    add(r * Math.cos(a), 185 + u * 430 + uni(-7, 7), r * Math.sin(a),
+        color, [..."8#@0$"], [7,8], t0 + u * 2.2, 2, 18);
+  }
+});
+
+// ornaments
+for (let j = 0; j < 34; j++) {
+  const u = (j + 0.5) / 34, a = j * 2.399, r = 38 + u * 162;
+  const c = [[40,90,210], [210,40,50], [225,180,60]][j % 3];
+  for (let k = 0; k < 50; k++) {
+    const v = [gauss(), gauss(), gauss()], len = Math.hypot(...v);
+    add(v[0] / len * 11 + r * Math.cos(a), v[1] / len * 11 + 205 + u * 405,
+        v[2] / len * 11 + r * Math.sin(a), [c], [..."o0@"], [6,7], 10 + j * 0.045, 2, 40);
+  }
+}
+for (let k = 0; k < 75; k++) {                  // glowing words
+  const u = Math.sqrt(rand()), a = rand() * TAU, r = 40 + u * 170;
+  add(r * Math.cos(a), 185 + u * 425, r * Math.sin(a), [[255,232,140], [245,245,200]],
+      ["glow", "gold", "warm", "merry"], [8,9], 9.5 + u * 2, 3, 10);
+}
+
+// gift boxes: x, z, width, height, box colour, ribbon colour, drop time
+[[-22, 235, 90, 68, [185,25,40], [228,185,50], 6.0],
+ [182, 60, 56, 78, [30,65,170], [228,185,50], 6.5],
+ [125, 185, 70, 56, [25,120,65], [200,35,45], 7.0],
+ [-138, 165, 66, 64, [205,195,195], [185,30,50], 7.5]
+].forEach(([bx, bz, w, h, main, rib, t]) => {
+  const put = (x, y, z, c) => add(bx + x, 700 + y, bz + z, [c], [..."#8H0="], [7,8], t, 4, 16);
+  for (let u = -0.5; u <= 0.501; u += 6.5 / w) {
+    for (let v = 0; v <= 1.001; v += 7 / h) {
+      const c = Math.abs(u) < 0.09 ? rib : main;
+      put(u * w, -v * h, w / 2, c);
+      put(u * w, -v * h, -w / 2, c);
+      put(w / 2, -v * h, u * w, c);
+      put(-w / 2, -v * h, u * w, c);
+    }
+    for (let v = -0.5; v <= 0.501; v += 6.5 / w)
+      put(u * w, -h, v * w, Math.abs(u) < 0.09 || Math.abs(v) < 0.09 ? rib : main);
+  }
+  for (let k = 0; k < 110; k++) {               // bow
+    const s = rand() < 0.5 ? -1 : 1, q = rand() * TAU;
+    put(s * (9 + 9 * Math.cos(q)), -h - 8 - 7 * Math.sin(q), gauss() * 3, rib);
+  }
+});
+
+// falling snow and drifting words
+const sky = Array.from({ length: 300 }, () => ({
+  x: rand() * W, y: rand() * TOP, v: uni(5, 18), phase: rand() * TAU,
+  txt: pick(["·","·","·","*","+","·","·","snow","gold","wish","merry"]),
+  size: pick([6,7,8,9]), b: uni(0.25, 0.7) }));
+
+// star
+const outline = Array.from({ length: 10 }, (_, i) => {
+  const r = i % 2 ? 19 : 45;
+  return [Math.sin(i * Math.PI / 5) * r, -Math.cos(i * Math.PI / 5) * r];
+});
+function inside(x, y) {
+  let c = false;
+  for (let i = 0, j = 9; i < 10; j = i++) {
+    const [ax, ay] = outline[i], [bx, by] = outline[j];
+    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) c = !c;
+  }
+  return c;
+}
+const star = [];
+while (star.length < 520) {
+  const x = uni(-45, 45), y = uni(-45, 45);
+  if (inside(x, y)) star.push([x, y]);
+}
+
+// title dust: sample points from rendered text
+const title = (() => {
+  const c = document.createElement("canvas");
+  c.width = W; c.height = 60;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.font = font(21); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+  if ("letterSpacing" in g) g.letterSpacing = "6px";
+  g.fillText(TITLE, CX, 30);
+  const d = g.getImageData(0, 0, W, 60).data, pts = [];
+  for (let y = 0; y < 60; y++)
+    for (let x = 0; x < W; x++)
+      if (d[(y * W + x) * 4 + 3] > 120) pts.push([x, y + 675]);
+  return Array.from({ length: Math.min(900, pts.length) }, () => {
+    const [x, y] = pts.splice(Math.floor(rand() * pts.length), 1)[0];
+    return { x, y, fx: x + gauss() * 180, fy: y + gauss() * 55 };
+  });
+})();
+
+// ---------- drawing ----------
+const sprites = new Map();                      // cache every glyph as a tiny image
+function put(x, y, text, size, r, g, b, alpha) {
+  if (alpha < 0.05) return;
+  const key = text + "|" + size + "|" + (r >> 5) + "," + (g >> 5) + "," + (b >> 5);
+  let s = sprites.get(key);
+  if (!s) {
+    s = document.createElement("canvas");
+    s.width = Math.ceil((text.length * size * 0.62 + 2) * K);
+    s.height = Math.ceil(size * 1.3 * K);
+    const c = s.getContext("2d");
+    c.font = font(size * K); c.fillStyle = `rgb(${r},${g},${b})`;
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(text, s.width / 2, s.height / 2);
+    sprites.set(key, s);
+  }
+  ctx.globalAlpha = Math.min(1, alpha);
+  ctx.drawImage(s, (x * K - s.width / 2) | 0, (y * K - s.height / 2) | 0);
+}
+
+function renderTop(t) {
+  const pull = smooth((t - 14.8) / 2);          // pull back for the title
+  const zoom = 1 - 0.13 * pull, lift = -28 * pull;
+  const camX = x => CX + (x - CX) * zoom, camY = y => 118 + (y - 118) * zoom + lift;
+
+  for (const k of sky) {
+    const x = (k.x + 9 * Math.sin(t * 0.8 + k.phase) + W) % W;
+    const y = (k.y + k.v * t) % 790;
+    put(x, y, k.txt, k.size, 215, 215, 205, k.b * (0.7 + 0.3 * Math.sin(t * 2.5 + k.phase * 3)));
+  }
+
+  const list = [];
+  const turn = 0.22 * Math.sin(t * 0.35);
+  for (const p of parts) {
+    const age = t - p.born;
+    if (age <= 0) continue;
+    const gift = p.kind === 4, e = smooth(age / 0.7);
+    const a = turn + (gift ? 0 : t * 0.09), ca = Math.cos(a), sa = Math.sin(a);
+    const x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca;
+    let sx = CX + x * 900 / (900 - z), sy = p.y + z * 0.27;
+    if (gift) {
+      sy -= 90 * (1 - e) + 9 * Math.sin(Math.max(0, Math.min(0.35, age - 0.7)) / 0.35 * Math.PI);
+    } else {
+      sx += p.sx * 45 * (1 - e);
+      sy += p.sy * 16 * (1 - e);
+    }
+    const wave = Math.exp(-(((p.y - (690 - (t - 12.3) * 330)) / 38) ** 2));
+    let light = Math.max(0.3, Math.min(0.95, 0.62 + z / 520));
+    light *= 0.9 + 0.18 * Math.sin(t * 3 + p.phase * 5);
+    light = light * Math.min(1, age * 3) + wave * 0.55 + (1 - e) * 0.5;
+    list.push({ p, x: camX(sx), y: camY(sy), depth: z + (gift ? 400 : 0),
+                light: gift ? light * 1.2 : light, wave });
+  }
+  list.sort((a, b) => a.depth - b.depth);       // back to front
+  for (const q of list) {
+    let [r, g, b] = q.p.col;
+    if (q.wave > 0.3) {
+      r = Math.min(255, r + 100) | 0; g = Math.min(255, g + 100) | 0; b = Math.min(255, b + 80) | 0;
+    }
+    put(q.x, q.y, q.p.txt, q.p.size, r, g, b, q.light);
+  }
+
+  // star
+  const pop = smooth(t / 0.7), cx = camX(CX), cy = camY(118);
+  ctx.globalAlpha = pop * 0.45;
+  ctx.fillStyle = "#e6c96a";
+  ctx.beginPath();
+  outline.forEach(([x, y]) => ctx.lineTo((cx + x * pop * zoom) * K, (cy + y * pop * zoom) * K));
+  ctx.fill();
+  star.forEach(([x, y], i) => {
+    const tw = (0.7 + 0.3 * Math.sin(t * 5 + i * 1.7)) * pop * 0.9;
+    put(cx + x * pop * zoom, cy + y * pop * zoom, "*+x0"[i % 4], 7,
+        245, i % 3 ? 220 : 245, i % 3 ? 140 : 215, tw);
+  });
+  const burst = (t - 0.2) / 1.5;
+  if (burst > 0 && burst < 1) {
+    for (let i = 0; i < 90; i++) {
+      const a = i * 2.399, r = 20 + burst * (35 + i % 50);
+      put(CX + r * Math.cos(a) * 1.3, 118 + r * Math.sin(a) * 0.8,
+          ["gold","star","glow","wish"][i % 4], 9, 240, 220, 130, Math.sin(Math.PI * burst));
+    }
+  }
+
+  // title gathers from dust
+  if (t > 15.2) {
+    const e = smooth((t - 15.2) / 1.5);
+    for (const p of title)
+      put(p.fx + (p.x - p.fx) * e, p.fy + (p.y - p.fy) * e, "•", 4, 235, 222, 195, 0.35 + 0.65 * e);
+    const a = smooth((t - 16.3) / 0.8);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = "#786a5a";
+    ctx.fillRect((CX - 140 * a) * K, 720 * K, 280 * a * K, 1.3 * K);
+    ctx.font = font(11 * K); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#8a8ac4";
+    ctx.fillText(SUBTITLE, CX * K, 737 * K);
+  }
+
+  // soft glow: shrink the picture, then add it back on top
+  ctx.globalAlpha = 0.4;
+  ctx.globalCompositeOperation = "lighter";
+  gctx.drawImage(canvas, 0, 0, canvas.width, TOP * K, 0, 0, glow.width, glow.height);
+  ctx.drawImage(glow, 0, 0, canvas.width, TOP * K);
+
+  const flare = Math.exp(-(((t - 14.8) / 0.35) ** 2));   // star flash
+  if (flare > 0.03) {
+    ctx.globalAlpha = flare;
+    const g = ctx.createRadialGradient(cx * K, cy * K, 0, cx * K, cy * K, 60 * K);
+    g.addColorStop(0, "#fffbe8"); g.addColorStop(1, "rgba(255,240,180,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect((cx - 60) * K, (cy - 60) * K, 120 * K, 120 * K);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect((cx - 90) * K, (cy - 1) * K, 180 * K, 2 * K);
+    ctx.fillRect((cx - 1) * K, (cy - 90) * K, 2 * K, 180 * K);
+  }
+  ctx.globalCompositeOperation = "source-over";
+  ctx.globalAlpha = 1;
+}
+
+// ---------- code panel: this very script, scrolling ----------
+const LH = 12.7, VIEW_TOP = 848, VIEW_H = 392;
+const lines = document.getElementById("app").textContent.trim().split("\n");
+const KEYWORDS = /^(const|let|function|return|if|else|for|of|while|new|in|continue)$/;
+
+function renderCode(t) {
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.font = font(15 * K); ctx.fillStyle = "#e1e1e1";
+  ctx.fillText(HANDLE, 40 * K, 815 * K);
+
+  const end = Math.max(0, lines.length * LH - VIEW_H);
+  let pos = end * Math.pow(Math.min(1, t / 16.8), 0.9);
+  if (t >= 14) {                                 // ease to a stop
+    const a = end * Math.pow(14 / 16.8, 0.9);
+    pos = a + (end - a) * (1 - (1 - Math.min(1, (t - 14) / 3)) ** 2);
+  }
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, VIEW_TOP * K, canvas.width, VIEW_H * K); ctx.clip();
+  ctx.font = font(10.5 * K);
+  const cw = ctx.measureText("0").width;
+  for (let n = Math.floor(pos / LH); n < lines.length; n++) {
+    const y = VIEW_TOP + n * LH - pos;
+    if (y > VIEW_TOP + VIEW_H) break;
+    ctx.fillStyle = "#46464e";
+    ctx.fillText(String(n + 1).padStart(4), 40 * K, y * K);
+    let x = 80 * K;
+    for (const tk of lines[n].match(/\/\/.*$|"[^"]*"|'[^']*'|\d+\.?\d*|\w+|\s+|./g) || []) {
+      ctx.fillStyle = tk.startsWith("//") ? "#5f646e" : /^["']/.test(tk) ? "#b9a082"
+                    : KEYWORDS.test(tk) ? "#968cc8" : /^\d/.test(tk) ? "#8cb9a0" : "#bebec3";
+      ctx.fillText(tk, x, y * K);
+      x += tk.length * cw;
+      if (x > 690 * K) break;
+    }
+  }
+  ctx.restore();
+  for (const [y0, from, to] of [[VIEW_TOP, "#000", "#0000"], [VIEW_TOP + VIEW_H - 30, "#0000", "#000"]]) {
+    const g = ctx.createLinearGradient(0, y0 * K, 0, (y0 + 30) * K);
+    g.addColorStop(0, from); g.addColorStop(1, to);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, y0 * K, canvas.width, 30 * K);
+  }
+}
+
+// ---------- loop ----------
+function resize() {
+  const fit = Math.min(innerWidth / W, innerHeight / H);
+  K = Math.max(0.5, Math.min(1.5, fit * (window.devicePixelRatio || 1)));
+  canvas.width = Math.round(W * K);
+  canvas.height = Math.round(H * K);
+  glow.width = Math.round(canvas.width / 6);
+  glow.height = Math.round(TOP * K / 6);
+  sprites.clear();
+}
+
+function draw(t) {
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  renderTop(t);
+  renderCode(t);
+}
+
+let start = null;
+function frame(now) {
+  if (start === null) start = now;
+  draw((now - start) / 1000);                    // after the intro, keeps living
+  requestAnimationFrame(frame);
+}
+addEventListener("resize", resize);
+canvas.addEventListener("click", () => start = null);
+resize();
+requestAnimationFrame(frame);
+// Merry Christmas 2026
 </script>
 </body>
 </html>
