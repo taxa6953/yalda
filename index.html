@@ -6,25 +6,24 @@
 <title>Merry Christmas</title>
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-  canvas { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+  canvas { display: block; width: 100%; height: 100%; }
 </style>
 </head>
 <body>
 <canvas id="screen"></canvas>
-<script id="app">
-// Text-particle Christmas tree. Tap the screen to replay.
-const HANDLE = "your.name";              // name shown above the code
+<script>
+// Text-particle Christmas tree.
 const TITLE = "MERRY  CHRISTMAS";
-const SUBTITLE = HANDLE + " · 2026";
+const SUBTITLE = "2026";
 
-const W = 716, H = 1274, TOP = 800, CX = 358, TAU = Math.PI * 2;
+const W = 716, H = 800, TOP = 800, CX = 358, TAU = Math.PI * 2;
 const FONT = 'bold SIZEpx Menlo, Consolas, "DejaVu Sans Mono", monospace';
 const font = s => FONT.replace("SIZE", s);
 const canvas = document.getElementById("screen");
 const ctx = canvas.getContext("2d", { alpha: false });
 const glow = document.createElement("canvas");
 const gctx = glow.getContext("2d");
-let K = 1;                               // real pixels per design unit
+let K = 1, OX = 0, OY = 0;               // scale and offset that centre the tree
 
 // ---------- random helpers (seeded, so every visit looks the same) ----------
 let seed = 2026;
@@ -195,8 +194,9 @@ function renderTop(t) {
   const camX = x => CX + (x - CX) * zoom, camY = y => 118 + (y - 118) * zoom + lift;
 
   for (const k of sky) {
-    const x = (k.x + 9 * Math.sin(t * 0.8 + k.phase) + W) % W;
-    const y = (k.y + k.v * t) % 790;
+    const fullW = canvas.width / K, fullH = canvas.height / K;
+    const x = (k.x / W * fullW + 9 * Math.sin(t * 0.8 + k.phase) + fullW) % fullW - OX / K;
+    const y = (k.y / TOP * fullH + k.v * t) % fullH - OY / K;
     put(x, y, k.txt, k.size, 215, 215, 205, k.b * (0.7 + 0.3 * Math.sin(t * 2.5 + k.phase * 3)));
   }
 
@@ -269,8 +269,11 @@ function renderTop(t) {
   // soft glow: shrink the picture, then add it back on top
   ctx.globalAlpha = 0.4;
   ctx.globalCompositeOperation = "lighter";
-  gctx.drawImage(canvas, 0, 0, canvas.width, TOP * K, 0, 0, glow.width, glow.height);
-  ctx.drawImage(glow, 0, 0, canvas.width, TOP * K);
+  gctx.clearRect(0, 0, glow.width, glow.height);
+  gctx.drawImage(canvas, 0, 0, glow.width, glow.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(glow, 0, 0, canvas.width, canvas.height);
+  ctx.setTransform(1, 0, 0, 1, OX, OY);
 
   const flare = Math.exp(-(((t - 14.8) / 0.35) ** 2));   // star flash
   if (flare > 0.03) {
@@ -287,66 +290,26 @@ function renderTop(t) {
   ctx.globalAlpha = 1;
 }
 
-// ---------- code panel: this very script, scrolling ----------
-const LH = 12.7, VIEW_TOP = 848, VIEW_H = 392;
-const lines = document.getElementById("app").textContent.trim().split("\n");
-const KEYWORDS = /^(const|let|function|return|if|else|for|of|while|new|in|continue)$/;
-
-function renderCode(t) {
-  ctx.textAlign = "left"; ctx.textBaseline = "top";
-  ctx.font = font(15 * K); ctx.fillStyle = "#e1e1e1";
-  ctx.fillText(HANDLE, 40 * K, 815 * K);
-
-  const end = Math.max(0, lines.length * LH - VIEW_H);
-  let pos = end * Math.pow(Math.min(1, t / 16.8), 0.9);
-  if (t >= 14) {                                 // ease to a stop
-    const a = end * Math.pow(14 / 16.8, 0.9);
-    pos = a + (end - a) * (1 - (1 - Math.min(1, (t - 14) / 3)) ** 2);
-  }
-  ctx.save();
-  ctx.beginPath(); ctx.rect(0, VIEW_TOP * K, canvas.width, VIEW_H * K); ctx.clip();
-  ctx.font = font(10.5 * K);
-  const cw = ctx.measureText("0").width;
-  for (let n = Math.floor(pos / LH); n < lines.length; n++) {
-    const y = VIEW_TOP + n * LH - pos;
-    if (y > VIEW_TOP + VIEW_H) break;
-    ctx.fillStyle = "#46464e";
-    ctx.fillText(String(n + 1).padStart(4), 40 * K, y * K);
-    let x = 80 * K;
-    for (const tk of lines[n].match(/\/\/.*$|"[^"]*"|'[^']*'|\d+\.?\d*|\w+|\s+|./g) || []) {
-      ctx.fillStyle = tk.startsWith("//") ? "#5f646e" : /^["']/.test(tk) ? "#b9a082"
-                    : KEYWORDS.test(tk) ? "#968cc8" : /^\d/.test(tk) ? "#8cb9a0" : "#bebec3";
-      ctx.fillText(tk, x, y * K);
-      x += tk.length * cw;
-      if (x > 690 * K) break;
-    }
-  }
-  ctx.restore();
-  for (const [y0, from, to] of [[VIEW_TOP, "#000", "#0000"], [VIEW_TOP + VIEW_H - 30, "#0000", "#000"]]) {
-    const g = ctx.createLinearGradient(0, y0 * K, 0, (y0 + 30) * K);
-    g.addColorStop(0, from); g.addColorStop(1, to);
-    ctx.fillStyle = g;
-    ctx.fillRect(0, y0 * K, canvas.width, 30 * K);
-  }
-}
-
 // ---------- loop ----------
 function resize() {
-  const fit = Math.min(innerWidth / W, innerHeight / H);
-  K = Math.max(0.5, Math.min(1.5, fit * (window.devicePixelRatio || 1)));
-  canvas.width = Math.round(W * K);
-  canvas.height = Math.round(H * K);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(innerWidth * dpr);
+  canvas.height = Math.round(innerHeight * dpr);
+  K = Math.min(canvas.width / W, canvas.height / H);
+  OX = Math.round((canvas.width - W * K) / 2);
+  OY = Math.round((canvas.height - H * K) / 2);
   glow.width = Math.round(canvas.width / 6);
-  glow.height = Math.round(TOP * K / 6);
+  glow.height = Math.round(canvas.height / 6);
   sprites.clear();
 }
 
 function draw(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(1, 0, 0, 1, OX, OY);
   renderTop(t);
-  renderCode(t);
 }
 
 let start = null;
@@ -356,7 +319,6 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 addEventListener("resize", resize);
-canvas.addEventListener("click", () => start = null);
 resize();
 requestAnimationFrame(frame);
 // Merry Christmas 2026
